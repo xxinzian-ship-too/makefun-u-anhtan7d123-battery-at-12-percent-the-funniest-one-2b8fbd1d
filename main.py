@@ -27,6 +27,7 @@ def save_atomically(target, body):
         with os.fdopen(fd, "wb") as blob:
             blob.write(body.encode("utf-8"))
         os.replace(tmp_name, target)
+        os.chmod(target, 0o644)
     except BaseException:
         Path(tmp_name).unlink(missing_ok=True)
         raise
